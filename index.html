@@ -4,48 +4,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Free Online OCR - Extract Text from Images Instantly | Image OCR Tool</title>
+    <meta name="title" content="Free Online OCR - Extract Text from Images Instantly | Image OCR Tool">
     <meta name="description"
-        content="Extract text from images instantly using advanced OCR technology. Upload, paste, or drag and drop your images.">
-    <title>Image OCR - Extract Text from Images</title>
+        content="Extract text from images instantly with our free online OCR tool. Support for PNG, JPG, JPEG. Upload, paste from clipboard, or drag & drop. Fast, accurate, and free API available.">
+    <meta name="keywords"
+        content="OCR, image to text, extract text from image, online OCR, free OCR, image text recognition, photo to text, OCR API, optical character recognition, text extraction">
+    <meta name="author" content="Yaxyobek">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://ocr.yaxyobek.uz/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ocr.yaxyobek.uz/">
+    <meta property="og:title" content="Free Online OCR - Extract Text from Images Instantly">
+    <meta property="og:description"
+        content="Extract text from images instantly with our free online OCR tool. Support for PNG, JPG, JPEG. Fast, accurate, and free API available.">
+    <meta property="og:image" content="https://ocr.yaxyobek.uz/screenshot.jpg">
+    <meta property="og:site_name" content="Image OCR">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://ocr.yaxyobek.uz/">
+    <meta name="twitter:title" content="Free Online OCR - Extract Text from Images Instantly">
+    <meta name="twitter:description"
+        content="Extract text from images instantly with our free online OCR tool. Support for PNG, JPG, JPEG. Fast, accurate, and free API available.">
+    <meta name="twitter:image" content="https://ocr.yaxyobek.uz/screenshot.jpg">
+    <meta name="twitter:creator" content="@yaxyobekuz">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="msapplication-TileColor" content="#667eea">
+
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://imageocr.mysrv.uz">
+    <link rel="dns-prefetch" href="https://imageocr.mysrv.uz">
+
+    <!-- Structured Data / JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Image OCR",
+      "url": "https://ocr.yaxyobek.uz/",
+      "description": "Free online OCR tool to extract text from images instantly. Support for PNG, JPG, JPEG formats.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Yaxyobek",
+        "url": "https://t.me/mryaxyobek"
+      },
+      "featureList": [
+        "Extract text from images",
+        "Support PNG, JPG, JPEG formats",
+        "Paste from clipboard",
+        "Drag and drop upload",
+        "Free API access"
+      ],
+      "screenshot": "https://ocr.yaxyobek.uz/screenshot.jpg"
+    }
+    </script>
 
     <!-- CSS -->
     <link rel="stylesheet" href="src/styles/index.css">
 </head>
 
 <body>
-    <main>
-        <div class="container">
-            <h1>Image OCR</h1>
-            <p class="subtitle">Extract text from images instantly</p>
+    <!-- Skip to main content -->
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
 
-            <div class="upload-area" id="uploadArea">
-                <div class="upload-icon">📄</div>
+    <main id="main-content">
+        <div class="container">
+            <h1>Free Online OCR - Extract Text from Images</h1>
+            <p class="subtitle">Convert images to text instantly with our powerful OCR technology</p>
+
+            <div class="upload-area" id="uploadArea" role="button" tabindex="0"
+                aria-label="Upload image for OCR text extraction">
+                <div class="upload-icon" aria-hidden="true">📄</div>
                 <div class="upload-text">Drop your image here</div>
                 <div class="upload-hint">or click to browse • Supports PNG, JPG, JPEG</div>
             </div>
 
             <!-- Options -->
             <div class="options">
-                <button class="btn btn-secondary" id="pasteBtn">Paste from Clipboard</button>
-                <button class="btn btn-secondary" id="urlBtn">Load from URL</button>
+                <button class="btn btn-secondary" id="pasteBtn" aria-label="Paste image from clipboard">Paste from
+                    Clipboard</button>
+                <button class="btn btn-secondary" id="urlBtn" aria-label="Load image from URL">Load from URL</button>
             </div>
 
-            <input type="file" id="fileInput" accept="image/*">
+            <input type="file" id="fileInput" accept="image/*" aria-label="Select image file for OCR">
 
-            <div class="loading-container" id="loadingContainer">
+            <div class="loading-container" id="loadingContainer" role="status" aria-live="polite">
                 <div class="progress-bar">
                     <div class="progress-fill" id="progressFill"></div>
                 </div>
                 <div class="loading-text" id="loadingText">Uploading... 0%</div>
             </div>
 
-            <div class="result-container" id="resultContainer">
+            <div class="result-container" id="resultContainer" role="region" aria-label="OCR extraction results">
                 <div class="result-header">
-                    <div class="result-title">Extracted Text</div>
-                    <button class="btn btn-primary" id="copyBtn">Copy Text</button>
+                    <h2 class="result-title">Extracted Text</h2>
+                    <button class="btn btn-primary" id="copyBtn" aria-label="Copy extracted text to clipboard">Copy
+                        Text</button>
                 </div>
                 <div class="result-text-wrapper">
                     <p class="result-text" id="resultText"></p>
@@ -55,11 +133,13 @@
         </div>
     </main>
 
-    <footer class="footer">
-        <p>© 2025 Image OCR.</p>
+    <footer class="footer" role="contentinfo">
+        <p>© 2025 Image OCR by <a href="https://t.me/mryaxyobek" target="_blank" rel="noopener noreferrer">Yaxyobek</a>.
+        </p>
 
-        <a target="_blank" href="https://imageocr.mysrv.uz/api-docs" class="active">Free public API</a>
-        <a target="_blank" href="https://t.me/mryaxyobek">Contact</a>
+        <a target="_blank" href="https://imageocr.mysrv.uz/api-docs" rel="noopener noreferrer" class="active">Free
+            Public API</a>
+        <a target="_blank" href="https://t.me/mryaxyobek" rel="noopener noreferrer">Contact</a>
     </footer>
 
     <!-- JS -->
